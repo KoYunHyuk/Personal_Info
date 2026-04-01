@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>개인정보 등록 및 조회</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Simple Personal Data Lookup</p>
+        <h1>개인정보를 입력하고 바로 조회할 수 있는 페이지</h1>
+        <p class="hero-copy">
+          이름, 연락처, 이메일, 주소를 등록한 뒤 이름과 연락처로 쉽게 조회할 수
+          있습니다.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>개인정보 등록</h2>
+          <p>입력한 정보는 현재 브라우저에만 저장됩니다.</p>
+        </div>
+
+        <form id="profile-form" class="form-grid">
+          <label>
+            이름
+            <input type="text" name="name" placeholder="홍길동" required />
+          </label>
+          <label>
+            연락처
+            <input
+              type="tel"
+              name="phone"
+              placeholder="010-1234-5678"
+              required
+            />
+          </label>
+          <label>
+            이메일
+            <input
+              type="email"
+              name="email"
+              placeholder="example@email.com"
+              required
+            />
+          </label>
+          <label>
+            주소
+            <input
+              type="text"
+              name="address"
+              placeholder="서울특별시 강남구"
+              required
+            />
+          </label>
+          <label class="full-width">
+            메모
+            <textarea
+              name="memo"
+              rows="4"
+              placeholder="추가로 기억해야 할 내용을 적어주세요."
+            ></textarea>
+          </label>
+
+          <div class="actions full-width">
+            <button type="submit">정보 저장</button>
+            <button type="button" class="secondary" id="reset-storage">
+              전체 삭제
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>등록 정보 조회</h2>
+          <p>이름과 연락처를 함께 입력하면 더 정확하게 찾을 수 있습니다.</p>
+        </div>
+
+        <form id="search-form" class="form-grid">
+          <label>
+            이름으로 조회
+            <input type="text" name="searchName" placeholder="홍길동" />
+          </label>
+          <label>
+            연락처로 조회
+            <input type="tel" name="searchPhone" placeholder="010-1234-5678" />
+          </label>
+          <div class="actions full-width">
+            <button type="submit">조회하기</button>
+          </div>
+        </form>
+
+        <div id="search-result" class="result-card empty">
+          아직 조회된 정보가 없습니다.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>등록된 목록</h2>
+          <p>현재 브라우저에 저장된 사용자 목록입니다.</p>
+        </div>
+        <div id="saved-list" class="saved-list empty">
+          저장된 개인정보가 없습니다.
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
